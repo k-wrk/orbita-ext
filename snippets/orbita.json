@@ -1,0 +1,79 @@
+{
+  "Orbita Luax Component": {
+    "prefix": "obcomp",
+    "body": [
+      "local function ${1:Component}(props: { ${2:title}: ${3:string} })",
+      "\treturn (",
+      "\t\t<${4:section} class=\"${5:card}\">",
+      "\t\t\t<h2>{props.${2:title}}</h2>",
+      "\t\t\t$0",
+      "\t\t</${4:section}>",
+      "\t)",
+      "end",
+      "",
+      "return ${1:Component}"
+    ],
+    "description": "Cria um componente funcional .luax com props tipadas"
+  },
+  "Orbita HTTP Server": {
+    "prefix": "observe",
+    "body": [
+      "local http = require(\"ob:http\")",
+      "",
+      "http.serve({ host = \"${1:127.0.0.1}\", port = ${2:3000} }, function(req)",
+      "\t$0",
+      "\treturn {",
+      "\t\tstatus = 200,",
+      "\t\theaders = { [\"Content-Type\"] = \"text/plain; charset=utf-8\" },",
+      "\t\tbody = \"Hello from Orbita!\",",
+      "\t}",
+      "end)"
+    ],
+    "description": "Cria um servidor HTTP com ob:http"
+  },
+  "Orbita SQLite": {
+    "prefix": "obdb",
+    "body": [
+      "local sqlite = require(\"ob:sqlite\")",
+      "",
+      "local db = sqlite.open(\"${1::memory:}\")",
+      "db:exec([[",
+      "\tCREATE TABLE IF NOT EXISTS ${2:items} (",
+      "\t\tid INTEGER PRIMARY KEY AUTOINCREMENT,",
+      "\t\t${3:name} TEXT NOT NULL",
+      "\t)",
+      "]])",
+      "$0"
+    ],
+    "description": "Inicializa uma conexão SQLite com ob:sqlite"
+  },
+  "Orbita Test Suite": {
+    "prefix": "obtest",
+    "body": [
+      "describe(\"${1:Suite}\", function()",
+      "\ttest(\"${2:should work}\", function()",
+      "\t\t$0",
+      "\t\texpect(${3:true}).to_be(${4:true})",
+      "\tend)",
+      "end)"
+    ],
+    "description": "Cria uma suíte de testes para ob test"
+  },
+  "Orbita Require Stdlib": {
+    "prefix": "obreq",
+    "body": [
+      "local ${1|http,sqlite,json,fs,path,env,process,crypto,embed,html|} = require(\"ob:${1|http,sqlite,json,fs,path,env,process,crypto,embed,html|}\")"
+    ],
+    "description": "Importa um módulo nativo da stdlib ob:*"
+  },
+  "Orbita Export Type": {
+    "prefix": "obtype",
+    "body": [
+      "export type ${1:Model} = {",
+      "\t${2:id}: ${3:number},",
+      "\t$0",
+      "}"
+    ],
+    "description": "Declara um tipo exportado em TypeLua"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "name": "orbita-lang",
+  "displayName": "Orbita (TypeLua & Luax)",
+  "description": "Syntax highlighting, language configuration, snippets, and ob.toml schema for Orbita (.tyl, .luax, .tylx).",
+  "version": "0.1.0",
+  "publisher": "k-wrk",
+  "license": "MIT",
+  "icon": "images/orbita-icon.png",
+  "galleryBanner": {
+    "color": "#0b1020",
+    "theme": "dark"
+  },
+  "homepage": "https://k-wrk.github.io/Orbita/",
+  "bugs": {
+    "url": "https://github.com/k-wrk/Orbita/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/k-wrk/Orbita"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "orbita",
+    "lua",
+    "luau",
+    "typelua",
+    "tyl",
+    "luax",
+    "tylx",
+    "jsx"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "typelua",
+        "aliases": [
+          "TypeLua",
+          "Orbita TypeLua",
+          "tyl"
+        ],
+        "extensions": [
+          ".tyl"
+        ],
+        "configuration": "./languages/typelua.configuration.json"
+      },
+      {
+        "id": "luax",
+        "aliases": [
+          "Luax",
+          "Orbita Luax",
+          "tylx"
+        ],
+        "extensions": [
+          ".luax",
+          ".tylx"
+        ],
+        "configuration": "./languages/luax.configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "typelua",
+        "scopeName": "source.typelua",
+        "path": "./syntaxes/typelua.tmLanguage.json"
+      },
+      {
+        "language": "luax",
+        "scopeName": "source.luax",
+        "path": "./syntaxes/luax.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.typelua": "typelua"
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "language": "typelua",
+        "path": "./snippets/orbita.json"
+      },
+      {
+        "language": "luax",
+        "path": "./snippets/orbita.json"
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": "ob.toml",
+        "url": "./schemas/ob.toml.schema.json"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "npx --yes @vscode/vsce package"
+  }
+}

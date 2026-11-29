@@ -1,0 +1,136 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Orbita Luax",
+  "scopeName": "source.luax",
+  "patterns": [
+    { "include": "source.typelua#shebang" },
+    { "include": "source.typelua#comments" },
+    { "include": "source.typelua#strings" },
+    { "include": "#jsx-fragment" },
+    { "include": "#jsx-self-closing-tag" },
+    { "include": "#jsx-opening-tag" },
+    { "include": "#jsx-closing-tag" },
+    { "include": "source.typelua" }
+  ],
+  "repository": {
+    "jsx-fragment": {
+      "patterns": [
+        {
+          "name": "punctuation.definition.tag.fragment.begin.luax",
+          "match": "<>"
+        },
+        {
+          "name": "punctuation.definition.tag.fragment.end.luax",
+          "match": "</>"
+        }
+      ]
+    },
+    "jsx-self-closing-tag": {
+      "name": "meta.tag.jsx.self-closing.luax",
+      "begin": "(<)(?:([A-Z][A-Za-z0-9_.-]*)|([a-z][A-Za-z0-9_.-]*))(?=[\\s/>])",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.luax" },
+        "2": { "name": "support.class.component.luax" },
+        "3": { "name": "entity.name.tag.luax" }
+      },
+      "end": "(/>)|(>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.luax" },
+        "2": { "name": "punctuation.definition.tag.end.luax" }
+      },
+      "patterns": [
+        { "include": "#jsx-attributes" }
+      ]
+    },
+    "jsx-opening-tag": {
+      "name": "meta.tag.jsx.open.luax",
+      "begin": "(<)(?:([A-Z][A-Za-z0-9_.-]*)|([a-z][A-Za-z0-9_.-]*))(?=[\\s>])",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.luax" },
+        "2": { "name": "support.class.component.luax" },
+        "3": { "name": "entity.name.tag.luax" }
+      },
+      "end": ">",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.tag.end.luax" }
+      },
+      "patterns": [
+        { "include": "#jsx-attributes" }
+      ]
+    },
+    "jsx-closing-tag": {
+      "name": "meta.tag.jsx.close.luax",
+      "match": "(</)(?:([A-Z][A-Za-z0-9_.-]*)|([a-z][A-Za-z0-9_.-]*))\\s*(>)",
+      "captures": {
+        "1": { "name": "punctuation.definition.tag.begin.luax" },
+        "2": { "name": "support.class.component.luax" },
+        "3": { "name": "entity.name.tag.luax" },
+        "4": { "name": "punctuation.definition.tag.end.luax" }
+      }
+    },
+    "jsx-attributes": {
+      "patterns": [
+        {
+          "name": "meta.tag.attribute.expression.luax",
+          "begin": "([A-Za-z_][A-Za-z0-9_:-]*)\\s*(=)\\s*(\\{)",
+          "beginCaptures": {
+            "1": { "name": "entity.other.attribute-name.luax" },
+            "2": { "name": "punctuation.separator.key-value.luax" },
+            "3": { "name": "punctuation.section.embedded.begin.luax" }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.embedded.end.luax" }
+          },
+          "patterns": [
+            { "include": "#jsx-embedded-expression" }
+          ]
+        },
+        {
+          "name": "meta.tag.attribute.string.double.luax",
+          "begin": "([A-Za-z_][A-Za-z0-9_:-]*)\\s*(=)\\s*(\")",
+          "beginCaptures": {
+            "1": { "name": "entity.other.attribute-name.luax" },
+            "2": { "name": "punctuation.separator.key-value.luax" },
+            "3": { "name": "punctuation.definition.string.begin.luax" }
+          },
+          "end": "\"",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.luax" }
+          },
+          "contentName": "string.quoted.double.luax"
+        },
+        {
+          "name": "meta.tag.attribute.string.single.luax",
+          "begin": "([A-Za-z_][A-Za-z0-9_:-]*)\\s*(=)\\s*(')",
+          "beginCaptures": {
+            "1": { "name": "entity.other.attribute-name.luax" },
+            "2": { "name": "punctuation.separator.key-value.luax" },
+            "3": { "name": "punctuation.definition.string.begin.luax" }
+          },
+          "end": "'",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.luax" }
+          },
+          "contentName": "string.quoted.single.luax"
+        },
+        {
+          "name": "entity.other.attribute-name.boolean.luax",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_:-]*\\b"
+        }
+      ]
+    },
+    "jsx-embedded-expression": {
+      "patterns": [
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            { "include": "#jsx-embedded-expression" }
+          ]
+        },
+        { "include": "$self" }
+      ]
+    }
+  }
+}

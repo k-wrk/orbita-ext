@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Orbita Project Manifest (ob.toml)",
+  "type": "object",
+  "properties": {
+    "package": {
+      "type": "object",
+      "description": "Metadados do pacote Orbita",
+      "required": ["name", "version"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Nome do projeto/pacote"
+        },
+        "version": {
+          "type": "string",
+          "description": "Versão SemVer do pacote (ex: 0.1.0)"
+        },
+        "entry": {
+          "type": "string",
+          "description": "Arquivo de entrada padrão (ex: src/main.tyl ou src/server.luax)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Descrição curta do projeto"
+        }
+      },
+      "additionalProperties": true
+    },
+    "dependencies": {
+      "type": "object",
+      "description": "Dependências GitHub no formato alias = \"owner/repo@ref\"",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "scripts": {
+      "type": "object",
+      "description": "Scripts executáveis via ob run <script>",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "embed": {
+      "type": "object",
+      "description": "Arquivos estáticos embutidos no binário final via ob build --compile",
+      "properties": {
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Padrões glob de arquivos para embutir (ex: [\"assets/**\"])"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}
